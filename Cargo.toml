@@ -1,0 +1,41 @@
+[package]
+name = "mdx-split-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Splits a song into vocals and instrumental with MDX-Net, through ONNX Runtime"
+license = "MIT"
+repository = "https://github.com/Servus-Altissimi/mdx-split-rs"
+keywords = ["uvr", "mdx-net", "source-separation", "onnx", "audio"]
+categories = ["multimedia::audio"]
+
+[lib]
+name = "uvr"
+
+[features]
+default = ["engine"]
+engine = ["dep:ort"]
+tensorrt = ["engine", "ort/tensorrt"]
+cuda = ["engine", "ort/cuda"]
+directml = ["engine", "ort/directml"]
+coreml = ["engine", "ort/coreml"]
+nnapi = ["engine", "ort/nnapi"]
+xnnpack = ["engine", "ort/xnnpack"]
+
+[dependencies]
+thiserror = "2.0"
+realfft = "3"
+ort = { version = "=2.0.0-rc.13", optional = true, default-features = false, features = ["std", "ndarray", "tracing", "download-binaries", "tls-rustls", "copy-dylibs", "api-27"] }
+
+[dev-dependencies]
+hound = "3.5"
+
+[[example]]
+name = "separate"
+required-features = ["engine"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[package.metadata.docs.rs]
+features = ["engine"]
