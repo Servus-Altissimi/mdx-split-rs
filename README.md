@@ -6,9 +6,8 @@ It runs an MDX-Net model from [Ultimate Vocal Remover](https://github.com/Anjok0
 
 ## Install
 
-```toml
-[dependencies]
-mdx-split-rs = { git = "https://github.com/Servus-Altissimi/mdx-split-rs" }
+```sh
+cargo add mdx-split-rs
 ```
 
 The library is called `uvr`.
